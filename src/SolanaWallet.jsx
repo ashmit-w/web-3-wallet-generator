@@ -34,15 +34,26 @@ export default function SolanaWallet({ mnemonic }) {
 
   return (
     <div>
-      <h3>Solana Wallets</h3>
-      <button onClick={addSolWallet}>Add SOL Wallet</button>
+      <h3 style={{ marginBottom: '0.75rem' }}>Solana Wallets</h3>
+      <button onClick={addSolWallet} style={{ marginBottom: '1rem' }}>Add SOL Wallet</button>
 
-      <div style={{ marginTop: 12 }}>
+      <div style={{ marginTop: '1rem' }}>
         {pubkeys.length === 0 ? (
-          <div>No Solana addresses yet</div>
+          <div style={{ color: 'rgba(255, 255, 255, 0.5)' }}>No Solana addresses yet</div>
         ) : (
           pubkeys.map((p, i) => (
-            <div key={i} style={{ fontFamily: "monospace", marginTop: 6 }}>
+            <div 
+              key={i} 
+              style={{ 
+                fontFamily: "monospace", 
+                marginTop: i > 0 ? '0.5rem' : 0,
+                padding: '0.5rem',
+                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                borderRadius: '6px',
+                wordBreak: 'break-all',
+                fontSize: '0.9rem'
+              }}
+            >
               {i + 1}. {p}
             </div>
           ))

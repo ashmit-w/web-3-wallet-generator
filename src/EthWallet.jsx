@@ -38,15 +38,26 @@ export default function EthWallet({ mnemonic }) {
 
   return (
     <div>
-      <h3>Ethereum Wallets</h3>
-      <button onClick={addEthWallet}>Add ETH Wallet</button>
+      <h3 style={{ marginBottom: '0.75rem' }}>Ethereum Wallets</h3>
+      <button onClick={addEthWallet} style={{ marginBottom: '1rem' }}>Add ETH Wallet</button>
 
-      <div style={{ marginTop: 12 }}>
+      <div style={{ marginTop: '1rem' }}>
         {addresses.length === 0 ? (
-          <div>No ETH addresses yet</div>
+          <div style={{ color: 'rgba(255, 255, 255, 0.5)' }}>No ETH addresses yet</div>
         ) : (
           addresses.map((addr, i) => (
-            <div key={i} style={{ fontFamily: "monospace", marginTop: 6 }}>
+            <div 
+              key={i} 
+              style={{ 
+                fontFamily: "monospace", 
+                marginTop: i > 0 ? '0.5rem' : 0,
+                padding: '0.5rem',
+                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                borderRadius: '6px',
+                wordBreak: 'break-all',
+                fontSize: '0.9rem'
+              }}
+            >
               {i + 1}. {addr}
             </div>
           ))
