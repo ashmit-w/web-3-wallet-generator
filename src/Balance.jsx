@@ -54,48 +54,65 @@ export default function Balance() {
 
   return (
     <div>
-      <h2 style={{ marginBottom: '1.5rem' }}>Check Balance</h2>
+      <h2 style={{ marginBottom: '2rem', color: '#000000' }}>Check Balance</h2>
       
-      <div style={{ marginBottom: '2rem' }}>
-        <h3 style={{ marginBottom: '0.75rem' }}>Ethereum Balance</h3>
-        <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
+      <div style={{ 
+        marginBottom: '2rem',
+        border: '4px solid #000000',
+        padding: '1.5rem',
+        backgroundColor: '#95E1D3',
+        boxShadow: '8px 8px 0px 0px #000000'
+      }}>
+        <h3 style={{ marginBottom: '1rem', color: '#000000' }}>Ethereum Balance</h3>
+        <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
           <input
             value={ethAddress}
             onChange={(e) => setEthAddress(e.target.value)}
             placeholder="Enter Ethereum address"
             style={{ flex: '1 1 200px', minWidth: '200px' }}
           />
-          <button onClick={checkEthBalance}>Check</button>
+          <button onClick={checkEthBalance} style={{ backgroundColor: '#FF6B6B' }}>Check</button>
         </div>
         {ethBalance && (
           <div style={{ 
-            padding: '0.75rem',
-            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-            borderRadius: '8px',
-            fontFamily: 'monospace'
+            padding: '1rem',
+            backgroundColor: '#FFFFFF',
+            border: '4px solid #000000',
+            boxShadow: '4px 4px 0px 0px #000000',
+            fontFamily: 'monospace',
+            fontWeight: '700',
+            fontSize: '1.1rem'
           }}>
             Balance: {ethBalance} ETH
           </div>
         )}
       </div>
 
-      <div>
-        <h3 style={{ marginBottom: '0.75rem' }}>Solana Balance</h3>
-        <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
+      <div style={{
+        border: '4px solid #000000',
+        padding: '1.5rem',
+        backgroundColor: '#A8E6CF',
+        boxShadow: '8px 8px 0px 0px #000000'
+      }}>
+        <h3 style={{ marginBottom: '1rem', color: '#000000' }}>Solana Balance</h3>
+        <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
           <input
             value={solAddress}
             onChange={(e) => setSolAddress(e.target.value)}
             placeholder="Enter Solana address"
             style={{ flex: '1 1 200px', minWidth: '200px' }}
           />
-          <button onClick={checkSolBalance}>Check</button>
+          <button onClick={checkSolBalance} style={{ backgroundColor: '#FF6B6B' }}>Check</button>
         </div>
         {solBalance && (
           <div style={{ 
-            padding: '0.75rem',
-            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-            borderRadius: '8px',
-            fontFamily: 'monospace'
+            padding: '1rem',
+            backgroundColor: '#FFFFFF',
+            border: '4px solid #000000',
+            boxShadow: '4px 4px 0px 0px #000000',
+            fontFamily: 'monospace',
+            fontWeight: '700',
+            fontSize: '1.1rem'
           }}>
             Balance: {solBalance} SOL
           </div>
